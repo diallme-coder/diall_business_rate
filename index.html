@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundwell — Pick Your Business Structure</title>
+<meta name="description" content="Choose between a Sole Proprietorship, LLC, S-Corp and C-Corp in 60 seconds, launch the right way, and keep more of what you earn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['"Plus Jakarta Sans"','Inter','sans-serif'] },
+    colors: { ink: '#0b1220' }
+  } }
+}
+</script>
+<style>
+/* VOICE: calm, expert, plain-spoken — a good CPA who also writes good copy.
+   IDEA: a filing folder of four entity "charters"; the quiz pulls the right one forward.
+   PICTURE: the live decision card in the hero — three answers resolving to one structure.
+   COLOUR and TYPE: dark slate field, emerald for the one recommendation, crisp white text; Plus Jakarta Sans + Inter.
+   LAYOUT: hero → quiz → comparison → pricing → lead footer, each a full-width band. */
+:root{color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{overflow-x:clip}
+*{min-width:0}
+.grid-bg{background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:44px 44px}
+.glow{background:radial-gradient(60% 60% at 70% 30%,rgba(16,185,129,.22),transparent 70%)}
+.opt[aria-checked="true"]{border-color:#10b981;background:rgba(16,185,129,.12)}
+.opt[aria-checked="true"] .dot{background:#10b981;border-color:#10b981;box-shadow:inset 0 0 0 3px #0f172a}
+.fade-in{animation:fade .35s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-in{animation:none}}
+:focus-visible{outline:2px solid #34d399;outline-offset:3px;border-radius:10px}
+.col-hi{background:rgba(16,185,129,.10)}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="#top" class="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-white">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="20" height="24" rx="4" fill="#1e293b" stroke="#334155"/><rect x="9" y="3" width="20" height="24" rx="4" fill="#10b981"/><path d="M14 15l3 3 6-7" stroke="#052e1f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Foundwell
+    </a>
+    <div class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
+      <a href="#quiz" class="hover:text-white">Entity quiz</a>
+      <a href="#compare" class="hover:text-white">Compare</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+      <a href="#checklist" class="hover:text-white">Free checklist</a>
+    </div>
+    <a href="#quiz" class="rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400">Take the quiz</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="relative overflow-hidden border-b border-slate-800 grid-bg">
+  <div class="glow pointer-events-none absolute inset-0"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_.9fr]">
+    <div>
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-sm text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Sole Prop · LLC · S-Corp · C-Corp
+      </p>
+      <h1 class="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl" style="text-wrap:balance">
+        Pick the right business structure. Keep more of every dollar you earn.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+        The wrong entity can cost you thousands in self-employment tax or leave your house exposed to a lawsuit. Answer three questions and get a clear recommendation, then launch it legally with a step-by-step plan.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#quiz" class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 text-base font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400">
+          Find Your Best Business Structure
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#compare" class="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-slate-700 px-6 font-medium text-slate-200 hover:border-slate-500 hover:text-white">See the comparison</a>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
+        <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>60-second quiz</li>
+        <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>No sign-up to see results</li>
+        <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Plain-English explanations</li>
+      </ul>
+    </div>
+
+    <!-- Hero picture: decision card -->
+    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
+      <div class="absolute -left-4 top-6 h-full w-full rotate-[-4deg] rounded-3xl border border-slate-800 bg-slate-900/70"></div>
+      <div class="absolute -left-2 top-3 h-full w-full rotate-[-2deg] rounded-3xl border border-slate-800 bg-slate-900/80"></div>
+      <div class="relative rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl shadow-black/50">
+        <div class="mb-5 flex items-center justify-between text-sm text-slate-400"><span>Your answers</span><span class="text-emerald-400">3 of 3</span></div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"><span class="text-slate-400">Net profit</span><span class="font-semibold text-white">$80k–$250k</span></div>
+          <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"><span class="text-slate-400">Liability risk</span><span class="font-semibold text-white">Moderate</span></div>
+          <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"><span class="text-slate-400">Outside investors</span><span class="font-semibold text-white">None</span></div>
+        </div>
+        <div class="my-5 flex justify-center"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M11 2v22m-7-7 7 7 7-7" stroke="#34d399" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5">
+          <p class="text-sm text-emerald-300">Best fit</p>
+          <p class="font-display text-3xl font-extrabold text-white">LLC taxed as S-Corp</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">Liability shield plus a salary/distribution split that can trim self-employment tax.</p>
+        </div>
+        <div class="mt-4 grid grid-cols-4 gap-2 text-center text-xs text-slate-500">
+          <span class="rounded-lg border border-slate-800 py-2">Sole Prop</span><span class="rounded-lg border border-slate-800 py-2">LLC</span><span class="rounded-lg border border-emerald-500/60 py-2 text-emerald-300">S-Corp</span><span class="rounded-lg border border-slate-800 py-2">C-Corp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="border-b border-slate-800 bg-slate-900/40">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" style="text-wrap:balance">Which structure fits your business?</h2>
+      <p class="mt-4 text-slate-300">Three questions. One clear answer, with the reasons behind it.</p>
+    </div>
+    <div class="mx-auto mt-10 max-w-2xl rounded-3xl border border-slate-800 bg-slate-950 p-5 shadow-xl sm:p-8">
+      <div id="quiz-progress" class="mb-6">
+        <div class="mb-2 flex justify-between text-sm text-slate-400"><span id="q-count">Question 1 of 3</span><span id="q-topic"></span></div>
+        <div class="h-1.5 overflow-hidden rounded-full bg-slate-800"><div id="q-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:33%"></div></div>
+      </div>
+      <div id="quiz-body" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare" class="border-b border-slate-800">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" style="text-wrap:balance">The four structures, side by side</h2>
+      <p class="mt-4 text-slate-300">What actually changes when you move from one to the next. <span id="cmp-note" class="text-emerald-300"></span></p>
+    </div>
+    <div class="mt-10 hidden overflow-hidden rounded-2xl border border-slate-800 md:block">
+      <table class="w-full table-fixed border-collapse text-left text-[15px]">
+        <thead id="cmp-head" class="bg-slate-900"></thead>
+        <tbody id="cmp-body"></tbody>
+      </table>
+    </div>
+    <div id="cmp-cards" class="mt-8 grid gap-4 md:hidden"></div>
+    <p class="mt-5 text-sm text-slate-500">S-Corp is a tax election, not a separate entity: an LLC or corporation files Form 2553 to be taxed this way. Rules vary by state.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="border-b border-slate-800 bg-slate-900/40">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" style="text-wrap:balance">Launch it right, at the level of help you need</h2>
+      <p class="mt-4 text-slate-300">Start free. Upgrade when you want templates or a strategist in your corner.</p>
+    </div>
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <!-- Free -->
+      <div class="flex flex-col rounded-3xl border border-slate-800 bg-slate-950 p-7">
+        <h3 class="font-display text-xl font-bold text-white">Free Checklist</h3>
+        <p class="mt-1 text-sm text-slate-400">For founders doing it themselves</p>
+        <p class="mt-6 font-display text-5xl font-extrabold text-white">$0</p>
+        <ul class="mt-6 flex-1 space-y-3 text-[15px] text-slate-300" data-list="free"></ul>
+        <a href="#checklist" class="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-700 font-semibold text-white hover:border-emerald-500 hover:text-emerald-300">Get the free checklist</a>
+      </div>
+      <!-- Kit -->
+      <div class="relative flex flex-col rounded-3xl border-2 border-emerald-500 bg-slate-950 p-7 shadow-2xl shadow-emerald-500/10">
+        <span class="absolute -top-3.5 left-7 rounded-full bg-emerald-500 px-3 py-1 text-xs font-bold text-slate-950">Most popular</span>
+        <h3 class="font-display text-xl font-bold text-white">Launch Kit</h3>
+        <p class="mt-1 text-sm text-slate-400">Everything to file and operate correctly</p>
+        <p class="mt-6 font-display text-5xl font-extrabold text-white">$49<span class="ml-1 text-base font-medium text-slate-400">one-time</span></p>
+        <ul class="mt-6 flex-1 space-y-3 text-[15px] text-slate-300" data-list="kit"></ul>
+        <button type="button" data-plan="kit" class="buy mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-500 font-semibold text-slate-950 hover:bg-emerald-400">Get the Launch Kit</button>
+      </div>
+      <!-- Strategy -->
+      <div class="flex flex-col rounded-3xl border border-slate-800 bg-slate-950 p-7">
+        <h3 class="font-display text-xl font-bold text-white">1-on-1 Strategy &amp; Setup</h3>
+        <p class="mt-1 text-sm text-slate-400">A strategist builds it with you</p>
+        <p class="mt-6 font-display text-5xl font-extrabold text-white">$299<span class="ml-1 text-base font-medium text-slate-400">one-time</span></p>
+        <ul class="mt-6 flex-1 space-y-3 text-[15px] text-slate-300" data-list="pro"></ul>
+        <button type="button" data-plan="pro" class="buy mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-700 font-semibold text-white hover:border-emerald-500 hover:text-emerald-300">Book my strategy session</button>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-sm text-slate-500">State filing fees are paid directly to your state and are not included.</p>
+  </div>
+</section>
+</main>
+
+<!-- LEAD CAPTURE FOOTER -->
+<footer id="checklist" class="relative overflow-hidden grid-bg">
+  <div class="glow pointer-events-none absolute inset-0"></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+    <div class="grid items-center gap-10 rounded-3xl border border-slate-800 bg-slate-950/90 p-6 sm:p-10 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" style="text-wrap:balance">Get the free Tax-Saving Launch Checklist</h2>
+        <p class="mt-4 text-slate-300">The 27-step checklist we wish every founder had on day one: formation, EIN, banking, bookkeeping, quarterly estimates, and the deductions most new owners miss.</p>
+        <ul class="mt-6 grid gap-2 text-[15px] text-slate-300 sm:grid-cols-2">
+          <li class="flex gap-2"><span class="text-emerald-400">✓</span>Entity &amp; EIN setup order</li>
+          <li class="flex gap-2"><span class="text-emerald-400">✓</span>Quarterly tax calendar</li>
+          <li class="flex gap-2"><span class="text-emerald-400">✓</span>Home office &amp; vehicle rules</li>
+          <li class="flex gap-2"><span class="text-emerald-400">✓</span>When to elect S-Corp</li>
+        </ul>
+      </div>
+      <div>
+        <form id="lead-form" novalidate class="space-y-3">
+          <label for="lead-name" class="block text-sm font-medium text-slate-300">First name</label>
+          <input id="lead-name" name="name" type="text" autocomplete="given-name" placeholder="Jordan" class="h-12 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 text-base text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+          <label for="lead-email" class="block pt-1 text-sm font-medium text-slate-300">Email address</label>
+          <input id="lead-email" name="email" type="email" required autocomplete="email" placeholder="you@business.com" class="h-12 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 text-base text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+          <p id="lead-err" class="hidden text-sm text-rose-400">Please enter a valid email address.</p>
+          <button type="submit" class="mt-2 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-emerald-500 font-semibold text-slate-950 hover:bg-emerald-400">Send me the checklist</button>
+          <p class="text-sm text-slate-500">No spam. Unsubscribe in one click.</p>
+        </form>
+        <div id="lead-ok" class="hidden fade-in rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-6">
+          <p class="font-display text-2xl font-bold text-white">You're in.</p>
+          <p class="mt-2 text-slate-300">Check <span id="lead-ok-email" class="font-medium text-white"></span> for your checklist in the next few minutes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-8 text-sm text-slate-500 md:flex-row md:items-start md:justify-between">
+      <p class="font-display font-bold text-slate-300">Foundwell</p>
+      <p class="max-w-2xl">Foundwell provides educational information and document templates. It is not a law firm or CPA firm, and nothing here is legal or tax advice. Talk to a licensed professional about your specific situation.</p>
+      <p>© <span id="yr"></span> Foundwell</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Plan dialog -->
+<div id="plan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="plan-title">
+  <div class="fade-in w-full max-w-md rounded-3xl border border-slate-700 bg-slate-900 p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <h3 id="plan-title" class="font-display text-2xl font-bold text-white"></h3>
+      <button type="button" id="plan-close" class="-mr-2 -mt-2 grid h-11 w-11 place-items-center rounded-lg text-slate-400 hover:text-white" aria-label="Close">✕</button>
+    </div>
+    <p id="plan-desc" class="mt-2 text-slate-300"></p>
+    <form id="plan-form" novalidate class="mt-5 space-y-3">
+      <label for="plan-email" class="block text-sm font-medium text-slate-300">Email address</label>
+      <input id="plan-email" type="email" required autocomplete="email" placeholder="you@business.com" class="h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 text-base text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">
+      <p id="plan-err" class="hidden text-sm text-rose-400">Please enter a valid email address.</p>
+      <button type="submit" class="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-emerald-500 font-semibold text-slate-950 hover:bg-emerald-400">Continue to secure checkout</button>
+    </form>
+    <p id="plan-ok" class="hidden mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-slate-200"></p>
+  </div>
+</div>
+
+<script>
+{
+/* ===== CONFIG: paste your own links/endpoints here ===== */
+const CONFIG = {
+  checkout: { kit: '', pro: '' },     // e.g. Stripe Payment Links: 'https://buy.stripe.com/...'
+  leadEndpoint: ''                    // e.g. a Formspree / ConvertKit / Mailchimp form URL that accepts POST
+};
+
+/* ===== Quiz data ===== */
+const Q = [
+  { id:'profit', topic:'Profit', q:'What net profit do you expect this year?', hint:'Revenue minus business expenses, before paying yourself.',
+    opts:[['lt40','Under $40,000'],['40to80','$40,000 – $80,000'],['80to250','$80,000 – $250,000'],['gt250','Over $250,000']] },
+  { id:'risk', topic:'Liability', q:'How much liability risk does your work carry?', hint:'Think lawsuits, injuries, physical products, employees, leases and contracts.',
+    opts:[['low','Low — solo service, digital or advisory work'],['mid','Moderate — client contracts, a lease, contractors'],['high','High — physical products, employees, on-site or hands-on work']] },
+  { id:'inv', topic:'Investors', q:'Do you plan to raise money from outside investors?', hint:'Equity investors, not bank loans.',
+    opts:[['no','No — I’ll fund it myself or with loans'],['maybe','Maybe — friends, family or angels later'],['vc','Yes — I plan to raise venture capital']] }
+];
+const LABEL = {lt40:'Under $40k','40to80':'$40k–$80k','80to250':'$80k–$250k',gt250:'Over $250k',low:'Low',mid:'Moderate',high:'High',no:'None',maybe:'Maybe later',vc:'Venture capital'};
+
+const ENT = {
+  sole:{ name:'Sole Proprietorship', short:'Sole Prop', key:'sole' },
+  llc: { name:'Single- or Multi-Member LLC', short:'LLC', key:'llc' },
+  s:   { name:'LLC or Corporation taxed as an S-Corp', short:'S-Corp', key:'s' },
+  c:   { name:'C-Corporation (Delaware is common)', short:'C-Corp', key:'c' }
+};
+
+function recommend(a){
+  const p=a.profit, r=a.risk, i=a.inv;
+  const why=[], watch=[];
+  let e;
+  if(i==='vc'){
+    e='c';
+    why.push('Venture investors almost always require a C-Corp: it can issue preferred stock and has no limit on the number or type of shareholders.');
+    why.push('Profits kept in the company are taxed at the flat 21% federal corporate rate, which helps when you reinvest for growth.');
+    why.push('Founder shares may qualify as Qualified Small Business Stock (Section 1202), which can exclude much of the gain when you sell, if the requirements are met.');
+    watch.push('Dividends are taxed twice: once at the corporate level and again on your personal return.');
+    watch.push('Expect a board, bylaws, a cap table, and a separate corporate tax return (Form 1120).');
+  } else if(p==='lt40' && r==='low' && i==='no'){
+    e='sole';
+    why.push('At this profit level the extra cost of an LLC or S-Corp often outweighs the benefit, and you can start today with no state filing.');
+    why.push('Profit flows to Schedule C on your personal return, and you may qualify for the 20% qualified business income (QBI) deduction.');
+    watch.push('There is no wall between business debts and your personal assets. Carry good insurance.');
+    watch.push('Upgrade to an LLC the moment you sign a lease, hire, or take on riskier work.');
+  } else if(p==='80to250' || p==='gt250'){
+    e='s';
+    why.push('At your profit level, paying yourself a reasonable salary and taking the rest as distributions can meaningfully cut self-employment tax (15.3% on a sole prop or default LLC).');
+    why.push('Form an LLC first for liability protection, then file IRS Form 2553 to be taxed as an S-Corp.');
+    why.push(r==='high' ? 'Your higher risk profile makes the LLC’s liability shield especially important.' : 'You keep pass-through taxation, so there is no double tax on profits.');
+    if(p==='gt250') watch.push('Above roughly $250k, also run the numbers on a C-Corp if you plan to reinvest most profits.');
+    watch.push('You must run payroll and pay yourself a salary the IRS would consider reasonable for your role.');
+    if(i==='maybe') watch.push('S-Corps allow up to 100 U.S. shareholders and one class of stock. If angels want preferred terms, you may need to convert to a C-Corp.');
+    watch.push('Plan for a separate S-Corp tax return (Form 1120-S) and extra bookkeeping.');
+  } else {
+    e='llc';
+    why.push(r==='low' ? 'An LLC separates business debts from your personal assets for a low annual cost.' : 'Your risk level calls for a legal wall between the business and your personal savings, home and car.');
+    why.push('By default it’s taxed like a sole prop or partnership, so filing stays simple and you may still qualify for the QBI deduction.');
+    if(p==='40to80') why.push('You’re close to the range where an S-Corp election starts to pay off. Revisit it once profit is steadily above about $60k–$80k.');
+    else why.push('It’s the most flexible starting point: you can elect S-Corp or convert to a C-Corp later without starting over.');
+    watch.push('Keep business and personal money in separate accounts, or a court may ignore the liability protection.');
+    watch.push('Many states charge an annual fee or franchise tax (California’s minimum is $800 a year).');
+    if(i==='maybe') watch.push('If angels want equity, an LLC can take members, but many investors prefer a corporation.');
+  }
+  return {e,why,watch};
+}
+
+/* ===== Quiz UI ===== */
+const body=document.getElementById('quiz-body'), bar=document.getElementById('q-bar'),
+      cnt=document.getElementById('q-count'), topic=document.getElementById('q-topic'), prog=document.getElementById('quiz-progress');
+let step=0; const ans={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderQ(){
+  const q=Q[step];
+  prog.classList.remove('hidden');
+  cnt.textContent=`Question ${step+1} of ${Q.length}`; topic.textContent=q.topic;
+  bar.style.width=((step+1)/Q.length*100)+'%';
+  body.innerHTML=`<div class="fade-in">
+    <h3 class="font-display text-2xl font-bold text-white" id="q-h">${esc(q.q)}</h3>
+    <p class="mt-2 text-slate-400">${esc(q.hint)}</p>
+    <div class="mt-6 space-y-3" role="radiogroup" aria-labelledby="q-h">
+      ${q.opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${ans[q.id]===v}" data-v="${v}" class="opt flex min-h-[56px] w-full items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-left text-[16px] text-slate-100 hover:border-slate-500"><span class="dot h-5 w-5 flex-none rounded-full border-2 border-slate-500"></span><span>${esc(l)}</span></button>`).join('')}
+    </div>
+    <div class="mt-6 flex items-center justify-between">
+      <button type="button" id="q-back" class="min-h-[44px] rounded-lg px-3 text-slate-400 hover:text-white ${step===0?'invisible':''}">← Back</button>
+      <span class="text-sm text-slate-500">Pick one to continue</span>
+    </div></div>`;
+  body.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    ans[q.id]=b.dataset.v;
+    body.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));
+    setTimeout(()=>{ step<Q.length-1 ? (step++,renderQ()) : renderResult(); },220);
+  }));
+  body.querySelector('#q-back').addEventListener('click',()=>{step--;renderQ();});
+}
+
+function renderResult(){
+  const {e,why,watch}=recommend(ans), ent=ENT[e];
+  prog.classList.add('hidden');
+  const li=(t,ok)=>`<li class="flex gap-3"><span class="mt-0.5 flex-none ${ok?'text-emerald-400':'text-amber-300'}">${ok?'✓':'!'}</span><span>${esc(t)}</span></li>`;
+  body.innerHTML=`<div class="fade-in">
+    <p class="text-sm text-slate-400">Based on ${esc(LABEL[ans.profit])} profit · ${esc(LABEL[ans.risk])} risk · ${esc(LABEL[ans.inv])} investors</p>
+    <div class="mt-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 sm:p-6">
+      <p class="text-sm font-medium text-emerald-300">Your best-fit structure</p>
+      <p class="mt-1 font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">${esc(ent.short)}</p>
+      <p class="mt-1 text-slate-300">${esc(ent.name)}</p>
+    </div>
+    <h4 class="mt-6 font-semibold text-white">Why it fits you</h4>
+    <ul class="mt-3 space-y-2.5 text-slate-300">${why.map(t=>li(t,true)).join('')}</ul>
+    <h4 class="mt-6 font-semibold text-white">Watch out for</h4>
+    <ul class="mt-3 space-y-2.5 text-slate-300">${watch.map(t=>li(t,false)).join('')}</ul>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="#pricing" class="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-emerald-500 px-5 font-semibold text-slate-950 hover:bg-emerald-400">Launch my ${esc(ent.short)}</a>
+      <a href="#compare" class="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-slate-700 px-5 font-medium text-slate-200 hover:border-slate-500">Compare all four</a>
+      <button type="button" id="q-retake" class="min-h-[52px] rounded-xl px-4 text-slate-400 hover:text-white">Retake</button>
+    </div>
+    <p class="mt-5 text-xs text-slate-500">General education, not tax or legal advice. Your state, industry and personal tax picture can change the answer.</p>
+  </div>`;
+  body.querySelector('#q-retake').addEventListener('click',()=>{step=0;for(const k in ans)delete ans[k];renderQ();highlight(null);});
+  highlight(e);
+}
+
+/* ===== Comparison table ===== */
+const COLS=['sole','llc','s','c'];
+const ROWS=[
+  ['Liability protection',{sole:'None — personal assets are exposed',llc:'Yes — shields personal assets',s:'Yes — via the underlying LLC or corporation',c:'Yes — strongest, most established'}],
+  ['Tax treatment',{sole:'Pass-through on Schedule C',llc:'Pass-through by default; can elect S or C',s:'Pass-through; Form 1120-S + K-1',c:'21% federal corporate tax, then tax on dividends'}],
+  ['Self-employment tax',{sole:'15.3% on all net earnings',llc:'15.3% on all net earnings (default)',s:'Only on your salary; distributions exempt',c:'None on profits; payroll tax on salary only'}],
+  ['Paperwork',{sole:'Minimal — maybe a local license',llc:'Low — state filing, operating agreement, annual report',s:'Moderate — payroll, separate return, reasonable salary',c:'High — board, bylaws, minutes, corporate return'}],
+  ['Best for',{sole:'Testing an idea, low risk, low profit',llc:'Most small businesses starting out',s:'Profitable owner-operators (~$60k+ profit)',c:'Raising VC or reinvesting heavily'}]
+];
+const NAMES={sole:'Sole Prop',llc:'LLC',s:'S-Corp',c:'C-Corp'};
+function drawTable(hi){
+  document.getElementById('cmp-head').innerHTML=`<tr><th class="w-[19%] px-5 py-4 text-sm font-medium text-slate-400"></th>${COLS.map(k=>`<th class="px-5 py-4 font-display text-lg font-bold ${k===hi?'col-hi text-emerald-300':'text-white'}">${NAMES[k]}${k===hi?'<span class="ml-2 rounded-full bg-emerald-500 px-2 py-0.5 align-middle text-xs font-bold text-slate-950">Your fit</span>':''}</th>`).join('')}</tr>`;
+  document.getElementById('cmp-body').innerHTML=ROWS.map(([lab,v])=>`<tr class="border-t border-slate-800"><th scope="row" class="px-5 py-4 align-top text-sm font-semibold text-slate-200">${lab}</th>${COLS.map(k=>`<td class="px-5 py-4 align-top leading-relaxed text-slate-300 ${k===hi?'col-hi':''}">${v[k]}</td>`).join('')}</tr>`).join('');
+  document.getElementById('cmp-cards').innerHTML=COLS.map(k=>`<div class="rounded-2xl border ${k===hi?'border-emerald-500 bg-emerald-500/5':'border-slate-800 bg-slate-900/40'} p-5"><p class="font-display text-xl font-bold ${k===hi?'text-emerald-300':'text-white'}">${NAMES[k]}${k===hi?' · Your fit':''}</p><dl class="mt-3 space-y-3">${ROWS.map(([lab,v])=>`<div><dt class="text-sm font-semibold text-slate-400">${lab}</dt><dd class="text-slate-200">${v[k]}</dd></div>`).join('')}</dl></div>`).join('');
+}
+function highlight(k){ drawTable(k); document.getElementById('cmp-note').textContent = k ? `Your quiz result, ${NAMES[k]}, is highlighted.` : ''; }
+
+/* ===== Pricing features ===== */
+const FEAT={
+  free:['Tax-Saving Launch Checklist (PDF)','Entity quiz with written recommendation','Quarterly estimated-tax calendar'],
+  kit:['Everything in Free','State-by-state formation walkthrough','Operating agreement & bylaws templates','EIN, bank account & bookkeeping setup guide','S-Corp election (Form 2553) walkthrough + reasonable-salary worksheet','Deduction tracker spreadsheet'],
+  pro:['Everything in the Launch Kit','60-minute video session with a business strategist','Entity & tax-strategy plan for your numbers','We prepare your state formation & EIN filings','30 days of email follow-up support']
+};
+document.querySelectorAll('[data-list]').forEach(ul=>{ul.innerHTML=FEAT[ul.dataset.list].map(t=>`<li class="flex gap-3"><svg class="mt-1 flex-none" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>${t}</span></li>`).join('');});
+
+/* ===== Plan dialog ===== */
+const PLAN={kit:['Launch Kit — $49','Enter your email and we’ll take you to secure checkout. Your kit is delivered instantly.'],
+            pro:['1-on-1 Strategy & Setup — $299','Enter your email to continue to checkout, then pick a time for your session.']};
+const modal=document.getElementById('plan-modal'), pf=document.getElementById('plan-form'), pok=document.getElementById('plan-ok'), perr=document.getElementById('plan-err');
+let curPlan=null, lastFocus=null;
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function openPlan(p){
+  curPlan=p; lastFocus=document.activeElement;
+  document.getElementById('plan-title').textContent=PLAN[p][0];
+  document.getElementById('plan-desc').textContent=PLAN[p][1];
+  pf.classList.remove('hidden'); pok.classList.add('hidden'); perr.classList.add('hidden');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  setTimeout(()=>document.getElementById('plan-email').focus(),50);
+}
+function closePlan(){ modal.classList.add('hidden'); modal.classList.remove('flex'); lastFocus&&lastFocus.focus(); }
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{
+  const url=CONFIG.checkout[b.dataset.plan];
+  if(url){ location.href=url; } else openPlan(b.dataset.plan);
+}));
+document.getElementById('plan-close').addEventListener('click',closePlan);
+modal.addEventListener('click',e=>{if(e.target===modal)closePlan();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))closePlan();});
+pf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=document.getElementById('plan-email').value;
+  if(!validEmail(v)){perr.classList.remove('hidden');return;}
+  perr.classList.add('hidden');
+  await sendLead({email:v.trim(),plan:curPlan});
+  pf.classList.add('hidden'); pok.classList.remove('hidden');
+  pok.textContent=`Thanks! We’ll email your secure checkout link for the ${curPlan==='kit'?'Launch Kit':'Strategy & Setup session'} to ${v.trim()}.`;
+});
+
+/* ===== Lead capture ===== */
+async function sendLead(data){
+  if(!CONFIG.leadEndpoint) return;
+  try{ await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}); }catch(err){}
+}
+const lf=document.getElementById('lead-form');
+lf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=document.getElementById('lead-email'), err=document.getElementById('lead-err');
+  if(!validEmail(em.value)){err.classList.remove('hidden');em.focus();return;}
+  err.classList.add('hidden');
+  await sendLead({name:document.getElementById('lead-name').value.trim(),email:em.value.trim(),offer:'tax-saving-launch-checklist',quiz:Object.keys(ans).length===3?recommend(ans).e:null});
+  lf.classList.add('hidden');
+  document.getElementById('lead-ok-email').textContent=em.value.trim();
+  document.getElementById('lead-ok').classList.remove('hidden');
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+renderQ(); highlight(null);
+}
+</script>
+</body>
+</html>
